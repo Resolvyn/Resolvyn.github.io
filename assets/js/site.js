@@ -542,12 +542,22 @@
   if (peekRows.length && FINE && !RM) {
     var peek = doc.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
     peek.innerHTML = '<canvas></canvas><span></span>'; doc.body.appendChild(peek);
-    var pl = PixelLoop(peek.querySelector('canvas'), { w: 40, h: 27, mode: 'contour', pal: 'lime' });
+    var pcv = peek.querySelector('canvas');
+    var pl = PixelLoop(pcv, { w: 40, h: 27, mode: 'contour', pal: 'lime' });
+    var bandMode = null, bt = 0, bLast = 0, pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    var bgl = { on: false, y: 0, h: 0 }, bNext = 1800;
     var px = 0, py = 0, tx = 0, ty = 0, active = false;
     peekRows.forEach(function (r) {
       r.addEventListener('pointerenter', function () {
         var p = r.getAttribute('data-peek').split(',');
-        pl.set(p[0], p[1]); peek.querySelector('span').textContent = p[2] || '';
+        if (p[0] === 'band') {
+          if (!bandMode || bandMode.seed !== +p[2] || bandMode.pal !== p[1]) { bandMode = { pal: p[1], seed: +p[2] }; bt = +p[2] * 10; }
+          pcv.width = Math.round(250 * pdpr); pcv.height = Math.round(170 * pdpr); pcv.style.imageRendering = 'auto';
+          peek.querySelector('span').textContent = p[3] || '';
+        } else {
+          bandMode = null; pcv.width = 40; pcv.height = 27; pcv.style.imageRendering = '';
+          pl.set(p[0], p[1]); peek.querySelector('span').textContent = p[2] || '';
+        }
         active = true; peek.classList.add('on');
       });
       r.addEventListener('pointerleave', function () { active = false; peek.classList.remove('on'); });
@@ -557,11 +567,39 @@
       if (!active && !peek.classList.contains('on')) return;
       px += (tx - px) * .14; py += (ty - py) * .14;
       peek.style.left = px.toFixed(1) + 'px'; peek.style.top = py.toFixed(1) + 'px';
-      pl.draw(t / 1000);
+      if (bandMode) {
+        var dt = bLast ? Math.min((t - bLast) / 1000, .05) : 0; bLast = t; bt += dt;
+        bNext -= dt * 1000;
+        if (bNext <= 0) { bgl.on = true; bgl.y = Math.random() * 170 * .8; bgl.h = 10 + Math.random() * 30; bNext = 2600 + Math.random() * 3000; setTimeout(function () { bgl.on = false; }, 220); }
+        bandDraw(pcv.getContext('2d'), 250, 170, pdpr, 7, PALETTES[bandMode.pal] || PALETTES.forest, bandMode.seed, bt, bgl, -1, -1);
+      } else { bLast = 0; pl.draw(t / 1000); }
     });
   }
 
-  /* ---------- Pixel-sort band (inner page headers, dark blocks) ---------- */
+  /* ---------- Pixel-sort band (inner page headers, dark blocks, hover peeks) ---------- */
+  function bandDraw(ctx, W, H, dpr, cell, pal, seed, t, gl, mx, my) {
+    var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell), g = 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, W, H);
+    var paths = []; for (var l = 0; l < 7; l++) paths.push(new Path2D());
+    for (var c = 0; c < cols; c++) {
+      var n1 = noise3(c * .045, seed, t * .06), n2 = noise3(c * .11 + 40, seed * 2, t * .09);
+      var head = (n1 * .5 + .5) * rows * 1.1 - rows * .05;
+      var len = (.25 + .45 * (n2 * .5 + .5)) * rows;
+      for (var r = 0; r < rows; r++) {
+        var y = r * cell;
+        var cc = (gl && gl.on && y >= gl.y && y < gl.y + gl.h) ? c + 3 : c;
+        var d = (head - r), lv;
+        if (d >= 0 && d < len) { var q = 1 - d / len; lv = 1 + Math.floor(q * q * 5.6); }
+        else { var b = noise3(cc * .09, r * .09, t * .05 + seed); lv = b > .35 ? 2 : (b > -.1 ? 1 : 0); }
+        if (mx >= 0) { var dd = (c - mx) * (c - mx) + (r - my) * (r - my); if (dd < 30) lv = dd < 8 ? 6 : Math.max(lv, 4); }
+        if (lv > 6) lv = 6;
+        if (lv > 0) paths[lv].rect(cc * cell + g * .5, y + g * .5, cell - g, cell - g);
+      }
+    }
+    for (l = 1; l < 7; l++) { ctx.fillStyle = pal[l]; ctx.fill(paths[l]); }
+  }
+  RV.bandDraw = bandDraw;
   function PixelBand(canvas) {
     var pal = PALETTES[canvas.getAttribute('data-palette')] || PALETTES.forest;
     var seed = parseFloat(canvas.getAttribute('data-seed') || '1');
@@ -580,26 +618,7 @@
     }
     function draw(dt) {
       t += dt;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, W, H);
-      var paths = []; for (var l = 0; l < 7; l++) paths.push(new Path2D());
-      var g = 1;
-      for (var c = 0; c < cols; c++) {
-        var n1 = noise3(c * .045, seed, t * .06), n2 = noise3(c * .11 + 40, seed * 2, t * .09);
-        var head = (n1 * .5 + .5) * rows * 1.1 - rows * .05;
-        var len = (.25 + .45 * (n2 * .5 + .5)) * rows;
-        for (var r = 0; r < rows; r++) {
-          var y = r * cell;
-          var cc = (glitchUntil > 0 && y >= glitchY && y < glitchY + glitchH) ? c + 3 : c;
-          var d = (head - r), lv;
-          if (d >= 0 && d < len) { var q = 1 - d / len; lv = 1 + Math.floor(q * q * 5.6); }
-          else { var b = noise3(cc * .09, r * .09, t * .05 + seed); lv = b > .35 ? 2 : (b > -.1 ? 1 : 0); }
-          if (mx >= 0) { var dd = (c - mx) * (c - mx) + (r - my) * (r - my); if (dd < 30) lv = dd < 8 ? 6 : Math.max(lv, 4); }
-          if (lv > 6) lv = 6;
-          if (lv > 0) paths[lv].rect(cc * cell + g * .5, y + g * .5, cell - g, cell - g);
-        }
-      }
-      for (l = 1; l < 7; l++) { ctx.fillStyle = pal[l]; ctx.fill(paths[l]); }
+      bandDraw(ctx, W, H, dpr, cell, pal, seed, t, { on: glitchUntil > 0, y: glitchY, h: glitchH }, mx, my);
     }
     function loop(now) {
       if (!running) return;
