@@ -3,7 +3,7 @@
  *  - A different 3D object per page (orb / constellation / thread knot / gyroscope / helix / floating notes)
  *  - Pinned horizontal-scroll sections on desktop
  *  - Masked word-by-word headline reveals, hero fade, certificate tilt, velocity skew
- *  - Curtain page transitions and a follower ring
+ *  - Curtain page transitions
  *  Everything degrades gracefully: no WebGL / no CDN / reduced motion => the plain site.
  */
 (function () {
@@ -18,8 +18,6 @@
   var PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') || 'index';
   var isHome = PAGE === 'index';
   var isMobile = w.innerWidth <= 700;
-  var finePointer = w.matchMedia && w.matchMedia('(pointer: fine)').matches;
-
   var CDN = {
     gsap: 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
     st: 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',
@@ -62,8 +60,6 @@
     '#rv-curtain::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#CDBF8E;opacity:.7}' +
     '#rv-gl{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}' +
     '#rv-gl.on{opacity:1}' +
-    '#rv-cursor{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid #EDF0EC;border-radius:50%;pointer-events:none;z-index:2147483200;mix-blend-mode:difference;opacity:0;transition:opacity .3s;will-change:transform}' +
-    '#rv-cursor.on{opacity:1}' +
     '.rv-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em 0;margin:0 -.08em -.14em 0}' +
     '.rv-wi{display:inline-block;will-change:transform}';
   d.head.appendChild(st);
@@ -118,25 +114,6 @@
     curtain.style.transform = 'translate3d(0,100%,0)';
     if (w.lenis) w.lenis.start();
   });
-
-  /* ------------------------------------------------------------ follower ring */
-  if (finePointer) {
-    var cur = d.createElement('div');
-    cur.id = 'rv-cursor';
-    cur.setAttribute('aria-hidden', 'true');
-    d.body.appendChild(cur);
-    var cx = 0, cy = 0, tx = 0, ty = 0, cs = 1, ts = 1;
-    w.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); });
-    d.addEventListener('mouseover', function (e) {
-      ts = (e.target.closest && e.target.closest('a,button,input,.go')) ? 1.9 : 1;
-    });
-    d.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
-    (function loop() {
-      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cs += (ts - cs) * 0.15;
-      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + cs.toFixed(3) + ')';
-      requestAnimationFrame(loop);
-    })();
-  }
 
   /* ------------------------------------------------------- GSAP / ScrollTrigger */
   function splitWords(el) {
