@@ -151,10 +151,8 @@
         var its = [].slice.call(s.querySelectorAll('.it'));
         if (its.length >= 5) out.push({ items: its, width: 'clamp(300px,28vw,420px)', kind: 'cards' });
       });
-    } else if (PAGE === 'projects') {
-      var arts = [].slice.call(d.querySelectorAll('#dc-root .sec article.pc'));
-      if (arts.length > 1) out.push({ items: arts, width: 'clamp(320px,80vw,960px)', kind: 'panels' });
     }
+    // projects: no horizontal slide, the cards stay in a normal vertical list
     return out;
   }
 
@@ -170,13 +168,6 @@
     track.setAttribute('data-rv-track', '');
     track.style.cssText = 'display:flex;align-items:stretch;gap:56px;width:max-content;will-change:transform';
     parent.insertBefore(track, first);
-
-    var rail = d.createElement('div');
-    rail.style.cssText = 'height:1px;margin-top:36px;background:rgba(237,240,236,.22);position:relative;overflow:hidden';
-    var railIn = d.createElement('div');
-    railIn.style.cssText = 'position:absolute;left:0;top:0;bottom:0;width:100%;background:#CDBF8E;transform:scaleX(0);transform-origin:0 50%';
-    rail.appendChild(railIn);
-    parent.insertBefore(rail, track.nextSibling);
 
     sv(section);
     section.style.cssText += ';min-height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;overflow-x:clip';
@@ -200,7 +191,6 @@
     function revert() {
       items.forEach(function (it) { parent.insertBefore(it, track); });
       if (track.parentNode) track.parentNode.removeChild(track);
-      if (rail.parentNode) rail.parentNode.removeChild(rail);
       saved.forEach(function (p) {
         if (p[1] === null) p[0].removeAttribute('style'); else p[0].setAttribute('style', p[1]);
       });
@@ -214,8 +204,7 @@
       scrollTrigger: {
         trigger: section, start: 'top top',
         end: function () { return '+=' + dist(); },
-        pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: function (self) { railIn.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')'; }
+        pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true
       }
     });
     // cards that start off-screen ease in as they slide into view
