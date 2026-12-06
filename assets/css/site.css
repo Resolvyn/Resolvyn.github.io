@@ -645,3 +645,38 @@ html.veil-on .veil.live{background:transparent}
 .pcp .body{color:var(--on-dark-2);max-width:34ch}
 @media (max-width:1020px){.principles{grid-template-columns:1fr 1fr}.principles .pcp:last-child{grid-column:1/-1}}
 @media (max-width:860px){.principles{grid-template-columns:1fr}.principles .pcp:last-child{grid-column:auto}.pcp{min-height:280px}}
+@media (min-width:861px){.people.leads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.person.lead-card{justify-content:flex-start}}
+/* Team photos */
+.avatar.photo{background:var(--dark-2)}
+.avatar.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.2) contrast(1.03);transition:filter .5s var(--ease),transform .7s var(--ease)}
+.person:hover .avatar.photo img,.pres-id:hover .avatar.photo img,.credit:hover .avatar.photo img{filter:none;transform:scale(1.07)}
+.pres-id .avatar.photo{width:clamp(150px,16vw,220px)}
+/* Larger avatars and photos */
+.pres-id .avatar.photo,.pres-id .avatar{width:clamp(190px,20vw,280px)}
+.person .avatar{width:64px}
+.person.lead-card .avatar{width:100px}
+@media (min-width:861px){.person.lead-card{min-height:230px}}
+.credit .avatar{width:58px}
+@media (max-width:860px){.person.lead-card .avatar{width:72px}.person .avatar{width:60px}.pres-id .avatar.photo,.pres-id .avatar{width:180px}}
+
+/* LinkedIn links on people and credits */
+.li-tag{display:inline-flex;align-items:center;gap:5px;line-height:1;color:var(--ink);transition:color .2s steps(2)}
+.li-tag .li-logo{width:20px;height:20px;flex:none;fill:currentColor}
+.li-tag .pxa{width:8px;opacity:.75}
+.person .li-tag{position:absolute;top:14px;right:14px}
+.person.has-li:not(.lead-card){padding-right:58px}
+@media (max-width:860px){.person.lead-card.has-li{padding-right:58px}}
+.credit .li-tag{margin-left:8px;vertical-align:-3px}
+.credit .li-tag .li-logo{width:16px;height:16px}
+a.person:hover .li-tag,a.credit:hover .li-tag{color:#fff}
+a.person:hover .li-tag .pxa,a.credit:hover .li-tag .pxa{animation:pxNudgeUp .5s steps(2) infinite}
+@keyframes pxNudgeUp{50%{transform:translate(2px,-2px)}}
+a.credit{position:relative;isolation:isolate;transition:color .2s steps(2)}
+a.credit::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:inset(100% 0 0 0);transition:clip-path .45s steps(8)}
+a.credit:hover{color:var(--on-dark)}
+a.credit:hover::after{clip-path:inset(0 0 0 0)}
+a.credit:hover .role{color:var(--lime)}
+a.credit:hover .desc{color:var(--on-dark-2)}
+a.person:focus-visible,a.credit:focus-visible{outline:2px solid var(--forest-2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){a.person:hover .li-tag .pxa,a.credit:hover .li-tag .pxa{animation:none}}
