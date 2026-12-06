@@ -666,25 +666,112 @@ html{background:#2B3C31}
     <section class="sec">
       <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
 
-        <!-- KAIRO: dark, terminal-ish -->
-        <article class="pc reveal" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: radial-gradient(120% 140% at 0% 0%, #3E5F4A 0%, #223229 55%, #19261F 100%); box-shadow: 0 40px 70px -40px rgba(0,0,0,0.6)">
-          <div class="serif" aria-hidden="true" style="position: absolute; right: -2%; bottom: -28%; font-size: clamp(180px, 28vw, 380px); line-height: 1; font-style: italic; color: rgba(237,240,236,0.05); pointer-events: none">kairo</div>
+        <!-- FINANCE APP: gold, dark text -->
+        <article class="pc reveal toon-light" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: linear-gradient(135deg, #DDD3A6 0%, #CDBF8E 55%, #B9AB78 100%); color: #16221A; box-shadow: 0 40px 70px -40px rgba(0,0,0,0.55)">
+          <div class="dw" aria-hidden="true"><svg class="dd" viewBox="0 0 120 100" aria-hidden="true"><g fill="#EDF0EC" stroke="#16221A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect class="fb" x="11" y="58" width="21" height="34" rx="3"/><rect class="fb fb2" x="42" y="40" width="20" height="52" rx="3"/><rect class="fb fb3" x="72" y="26" width="21" height="66" rx="3"/>
+<path d="M5 95 L112 93" fill="none"/></g>
+<g class="coin"><circle cx="83" cy="12" r="10.5" fill="#E8D683" stroke="#16221A" stroke-width="3"/><text x="83" y="17" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="15" fill="#16221A">₹</text></g></svg></div>
+          <div aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(237,240,236,0.5), rgba(237,240,236,0))"></div>
           <div style="position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-            <span class="lab" style="display: inline-flex; align-items: center; gap: 10px"><span class="pulse" aria-hidden="true"></span>In development</span>
-            <h2 class="h2" style="font-size: clamp(52px, 7vw, 92px); line-height: 1">Kairo</h2>
-            <p class="p" style="max-width: 460px">A Windows app that does things on your computer when you tell it what you want in plain words. No menus to hunt through, no commands to remember.</p>
+            <span class="chip mono" style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">In development</span>
+            <h2 class="serif" style="margin: 0; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.015em; color: #16221A">Personal <em>finance</em> app</h2>
+            <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.65; color: #2C3D30">A Flutter app for students, parents and senior citizens to record income and expenses, see a clear dashboard, and understand where their money goes.</p>
+          </div>
+          <div class="mono" aria-hidden="true" style="position: relative; flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; color: #3C5545">
+            <span>→ &nbsp;pick your mode</span>
+            <span>→ &nbsp;add income and expenses</span>
+            <span>→ &nbsp;see your top spending category</span>
+          </div>
+          <div style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-top: 8px">
+          <span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #3C5545">Team and credits</span>
+          <ul style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 28px">
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(22,34,26,0.28)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #16221A">Tanishka</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Team Leader</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #2C3D30">Flutter setup, navigation, mode selection and integration.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(22,34,26,0.28)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #16221A">Raanesh</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Frontend Design</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #2C3D30">Visual identity and the dashboard: balance, cards, recent transactions.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(22,34,26,0.28)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #16221A">Abhikshit</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Transactions &amp; Storage</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #2C3D30">Transaction model, income and expense forms, local storage.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(22,34,26,0.28)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #16221A">Diksha</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Calculations &amp; Insights</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #2C3D30">Spending calculations, category totals and financial insights.</span>
+            </li>
+          </ul>
+        </div>
+        </article>
+
+        <!-- SMARTTAB AI: dark, gold accent -->
+        <article class="pc reveal toon-dark" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: radial-gradient(120% 140% at 100% 0%, #4A452E 0%, #262C22 55%, #19261F 100%); box-shadow: 0 40px 70px -40px rgba(0,0,0,0.6)">
+          <div class="dw" aria-hidden="true"><svg class="dd" viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#EDF0EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path class="tb" fill="rgba(237,240,236,.12)" d="M8 60 V41 Q8 33 16 33 H35 Q43 33 43 41 V60"/>
+<path class="tb tb2" fill="#CDBF8E" d="M46 60 V37 Q46 28 55 28 H75 Q84 28 84 37 V60"/>
+<path class="tb tb3" fill="rgba(237,240,236,.12)" d="M87 60 V43 Q87 35 95 35 H107 Q115 35 115 43 V60"/>
+<path d="M4 60.5 H116"/></g>
+<g fill="none" stroke="#CDBF8E" stroke-width="3" stroke-linecap="round"><path class="sl" pathLength="1" d="M10 74 Q40 72 78 74"/><path class="sl sl2" pathLength="1" d="M10 84 Q30 86 62 84"/><path class="sl sl3" pathLength="1" d="M10 94 Q24 93 44 94"/></g></svg></div>
+          <div class="serif" aria-hidden="true" style="position: absolute; right: -2%; bottom: -28%; font-size: clamp(180px, 28vw, 380px); line-height: 1; font-style: italic; color: rgba(237,240,236,0.05); pointer-events: none">tab</div>
+          <div style="position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+            <span class="chip lab" style="display: inline-flex; align-items: center; gap: 10px">In development</span>
+            <h2 class="h2" style="font-size: clamp(48px, 6.4vw, 84px); line-height: 1">SmartTab <em>AI</em></h2>
+            <p class="p" style="max-width: 460px">A Chrome extension that saves your open tabs into named workspaces, summarises them with your own AI key, and searches everything you have saved. Built for students doing research.</p>
           </div>
           <div class="mono" aria-hidden="true" style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #B9C3B4">
-            <span><span style="color: #CDBF8E">you</span> &nbsp;open my notes from yesterday</span>
-            <span><span style="color: #CDBF8E">kairo</span> &nbsp;done. anything else?<span class="cursor"></span></span>
+            <span><span style="color: #CDBF8E">save</span> &nbsp;"Climate essay", 7 tabs</span>
+            <span><span style="color: #CDBF8E">summarize</span> &nbsp;only when you click</span>
+            <span><span style="color: #CDBF8E">search</span> &nbsp;title or link<span class="cursor"></span></span>
           </div>
+          <div style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-top: 8px">
+          <span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #CDBF8E">Team and credits</span>
+          <ul style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 28px">
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(237,240,236,0.22)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #EDF0EC">Abu Kalam</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CDBF8E">Project Lead</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #B9C3B4">Scope, PR reviews, testing, launch and social updates.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(237,240,236,0.22)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #EDF0EC">Ray</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CDBF8E">Design Lead</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #B9C3B4">Popup design: search, workspace list, summaries and settings screen.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(237,240,236,0.22)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #EDF0EC">Aditya</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CDBF8E">Backend</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #B9C3B4">Workspace saving, search, API key storage and settings.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(237,240,236,0.22)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #EDF0EC">Swastik</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CDBF8E">Frontend</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #B9C3B4">Popup UI, built from Ray&#x27;s design and wired to the backend.</span>
+            </li>
+            <li style="list-style: none; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(237,240,236,0.22)">
+              <span class="serif" style="font-size: 26px; line-height: 1.1; color: #EDF0EC">Ishika</span>
+              <span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CDBF8E">AI Summary</span>
+              <span style="font-size: 15px; line-height: 1.5; color: #B9C3B4">Gemini-powered tab summaries, skip list and error handling.</span>
+            </li>
+            </ul>
+        </div>
         </article>
 
         <!-- INVENTORY: light, paper-like -->
-        <article class="pc reveal" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: linear-gradient(135deg, #EDF0EC 0%, #D9E0D3 55%, #CBD5C3 100%); color: #16221A; box-shadow: 0 40px 70px -40px rgba(0,0,0,0.55)">
+        <article class="pc reveal toon-light" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: linear-gradient(135deg, #EDF0EC 0%, #D9E0D3 55%, #CBD5C3 100%); color: #16221A; box-shadow: 0 40px 70px -40px rgba(0,0,0,0.55)">
+          <div class="dw" aria-hidden="true"><svg class="dd" viewBox="0 0 120 100" aria-hidden="true"><g fill="#E4D49A" stroke="#16221A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="cr"><rect x="8" y="68" width="35" height="27" rx="3"/><path d="M8 78 H43" fill="none"/></g>
+<g class="cr cr2"><rect x="47" y="68" width="35" height="27" rx="3" fill="#F4F1E2"/><path d="M52 74 L77 90" fill="none"/></g>
+<g class="cr cr3"><rect x="27" y="41" width="36" height="27" rx="3"/><path d="M27 51 H63" fill="none"/></g>
+<path d="M3 97 L116 96" fill="none"/></g>
+<path class="ck" pathLength="1" d="M86 30 L95 40 L112 15" fill="none" stroke="#3C5545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(205,191,142,0.55), rgba(205,191,142,0))"></div>
           <div style="position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-            <span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Completed</span>
+            <span class="chip mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #3C5545">Completed</span>
             <h2 class="serif" style="margin: 0; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.015em; color: #16221A">Business inventory <em>management</em></h2>
             <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.65; color: #2C3D30">An Android app for local shops, with AI built in, so keeping track of stock stops being a chore.</p>
             <div style="padding-top: 4px"><a href="https://github.com/KairosSyndicateOrg/project-business" class="mono" style="font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #16221A; border-bottom: 1px solid #16221A; padding-bottom: 4px">View on GitHub →</a></div>
@@ -693,6 +780,24 @@ html{background:#2B3C31}
             <span>✓ &nbsp;add stock</span>
             <span>✓ &nbsp;track sales</span>
             <span>✓ &nbsp;ask: what is running low?</span>
+          </div>
+        </article>
+
+        <!-- KAIRO: dark, terminal-ish -->
+        <article class="pc reveal toon-dark" style="position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; background: radial-gradient(120% 140% at 0% 0%, #3E5F4A 0%, #223229 55%, #19261F 100%); box-shadow: 0 40px 70px -40px rgba(0,0,0,0.6)">
+          <div class="dw" aria-hidden="true"><svg class="dd" viewBox="0 0 120 100" aria-hidden="true"><g stroke="#EDF0EC" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path class="kb" fill="rgba(205,191,142,.18)" d="M8 15 Q8 7 16 7 H88 Q96 7 96 15 V40 Q96 48 88 48 H42 L26 62 L28 48 H16 Q8 48 8 40 Z"/>
+<circle class="kd" cx="34" cy="28" r="4.5" fill="#CDBF8E" stroke="none"/><circle class="kd kd2" cx="52" cy="28" r="4.5" fill="#CDBF8E" stroke="none"/><circle class="kd kd3" cx="70" cy="28" r="4.5" fill="#CDBF8E" stroke="none"/>
+<path class="cu" fill="#EDF0EC" stroke="#0E1710" stroke-width="2.5" d="M80 60 V90 L88 83 L94 96 L100 93 L94 81 L105 80 Z"/></g></svg></div>
+          <div class="serif" aria-hidden="true" style="position: absolute; right: -2%; bottom: -28%; font-size: clamp(180px, 28vw, 380px); line-height: 1; font-style: italic; color: rgba(237,240,236,0.05); pointer-events: none">kairo</div>
+          <div style="position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+            <span class="chip lab" style="display: inline-flex; align-items: center; gap: 10px">In development</span>
+            <h2 class="h2" style="font-size: clamp(52px, 7vw, 92px); line-height: 1">Kairo</h2>
+            <p class="p" style="max-width: 460px">A Windows app that does things on your computer when you tell it what you want in plain words. No menus to hunt through, no commands to remember.</p>
+          </div>
+          <div class="mono" aria-hidden="true" style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #B9C3B4">
+            <span><span style="color: #CDBF8E">you</span> &nbsp;open my notes from yesterday</span>
+            <span><span style="color: #CDBF8E">kairo</span> &nbsp;done. anything else?<span class="cursor"></span></span>
           </div>
         </article>
       </div>
@@ -798,3 +903,90 @@ return {};
 </script>
 <script src="assets/rv-fx.js" defer></script>
 </body></html>
+
+<style>
+/* projects: hand-drawn, sticker-like cards + little doodles */
+article.pc{border-width:3px!important;border-style:solid!important;border-radius:34px!important;box-shadow:9px 9px 0 #0E1710!important;transition:translate .4s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),box-shadow .4s cubic-bezier(.3,1.6,.5,1)}
+article.pc:hover{transform:none;translate:-3px -4px;rotate:0deg;box-shadow:13px 14px 0 #0E1710!important}
+.toon-light{border-color:#0E1710!important}
+.toon-dark{border-color:#EDF0EC!important}
+article.pc:nth-child(1){rotate:-.5deg}article.pc:nth-child(2){rotate:.4deg}article.pc:nth-child(3){rotate:-.35deg}article.pc:nth-child(4){rotate:.5deg}
+.dw{position:absolute;top:22px;right:28px;width:118px;z-index:1;pointer-events:none}
+.dd{display:block;width:100%;height:auto;overflow:visible}
+.dd *{transform-box:fill-box}
+/* finance: bars grow, coin drops and bounces */
+.fb{transform-origin:50% 100%;animation:barUp 5.4s ease-out infinite}
+.fb2{animation-delay:.3s}.fb3{animation-delay:.65s}
+@keyframes barUp{0%{transform:scaleY(.12)}12%{transform:scaleY(1.07)}18%{transform:scaleY(.98)}24%,84%{transform:scaleY(1)}95%,100%{transform:scaleY(.12)}}
+.coin{transform-origin:50% 100%;animation:coinDrop 5.4s ease-in infinite;animation-delay:.9s;opacity:0}
+@keyframes coinDrop{0%{transform:translateY(-34px);opacity:0}6%{opacity:1}14%{transform:translateY(0) scale(1.15,.8)}20%{transform:translateY(-12px) scale(.95,1.06)}26%{transform:translateY(0) scale(1.07,.92)}30%,84%{transform:none;opacity:1}95%,100%{transform:none;opacity:0}}
+/* smarttab: tabs pop up, summary lines get written */
+.tb{transform-origin:50% 100%;animation:tabPop 5.6s ease-out infinite}
+.tb2{animation-delay:.28s}.tb3{animation-delay:.6s}
+@keyframes tabPop{0%{transform:translateY(20px) scaleY(.4);opacity:0}9%{transform:translateY(-4px) scaleY(1.07);opacity:1}15%{transform:none}84%{transform:none;opacity:1}95%,100%{transform:translateY(20px) scaleY(.4);opacity:0}}
+.sl{stroke-dasharray:1;stroke-dashoffset:1;animation:write 5.6s ease-in-out infinite}
+.sl2{animation-delay:.25s}.sl3{animation-delay:.5s}
+@keyframes write{0%,26%{stroke-dashoffset:1;opacity:1}40%,84%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+/* inventory: crates drop and settle, then a check gets drawn */
+.cr{transform-origin:50% 100%;animation:crate 6s ease-in infinite;opacity:0}
+.cr2{animation-delay:.35s}.cr3{animation-delay:.8s}
+@keyframes crate{0%{transform:translateY(-55px);opacity:0}5%{opacity:1}13%{transform:translateY(0) scale(1.07,.9)}19%{transform:translateY(-6px) scale(.98,1.03)}24%,86%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+.ck{stroke-dasharray:1;stroke-dashoffset:1;animation:tick 6s ease-out infinite}
+@keyframes tick{0%,38%{stroke-dashoffset:1;opacity:1}50%,86%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+/* kairo: chat bubble pops, dots hop, cursor pokes */
+.kb{transform-origin:20% 100%;animation:bubble 6.2s ease-out infinite}
+@keyframes bubble{0%{transform:scale(0)}6%{transform:scale(1.1)}11%{transform:scale(.97)}14%,88%{transform:scale(1)}97%,100%{transform:scale(0)}}
+.kd{transform-origin:50% 50%;animation:hop 1.4s ease-in-out infinite}
+.kd2{animation-delay:.17s}.kd3{animation-delay:.34s}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-7px)}}
+.cu{transform-origin:0 0;animation:poke 3.1s ease-in-out infinite}
+@keyframes poke{0%,40%,100%{transform:translate(0,0) scale(1)}55%{transform:translate(-8px,-6px) scale(1)}62%{transform:translate(-8px,-6px) scale(.88)}70%{transform:translate(-8px,-6px) scale(1)}}
+@media (max-width:700px){.dw{width:60px;top:14px;right:16px}article.pc{box-shadow:6px 6px 0 #0E1710!important;border-radius:28px!important}}
+@media (prefers-reduced-motion:reduce){.fb,.coin,.tb,.sl,.cr,.ck,.kb,.kd,.cu{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+
+<style>
+/* projects v4: flat, loud cartoon colours; stickers, outlines, hard shadows */
+article.pc{border-width:4px!important;border-color:#0E1710!important;box-shadow:10px 10px 0 #0E1710!important;border-radius:34px!important}
+article.pc:hover{box-shadow:14px 15px 0 #0E1710!important}
+article.pc:nth-child(1){background:radial-gradient(rgba(14,23,16,.13) 1.6px,transparent 2px) 0 0/18px 18px,#FFD23F!important}
+article.pc:nth-child(2){background:radial-gradient(rgba(14,23,16,.13) 1.6px,transparent 2px) 0 0/18px 18px,#6EC6FF!important}
+article.pc:nth-child(3){background:radial-gradient(rgba(14,23,16,.13) 1.6px,transparent 2px) 0 0/18px 18px,#7EE0A6!important}
+article.pc:nth-child(4){background:radial-gradient(rgba(14,23,16,.13) 1.6px,transparent 2px) 0 0/18px 18px,#FF8FAB!important}
+article.pc,article.pc *{color:#14142B!important}
+article.pc h2{-webkit-text-stroke:1.3px #0E1710;paint-order:stroke fill;text-shadow:3px 3px 0 #fff}
+article.pc p{font-weight:500}
+article.pc > .serif[aria-hidden]{color:rgba(14,23,16,.08)!important}
+article.pc > div[aria-hidden="true"]:not([class]){background:rgba(255,255,255,.4)!important}
+/* status sticker */
+article.pc .chip{align-self:flex-start;background:#fff!important;border:3px solid #0E1710;border-radius:999px;padding:6px 14px!important;box-shadow:3px 3px 0 #0E1710;rotate:-2deg;font-weight:600!important;letter-spacing:.14em}
+/* little chat-bubble lines */
+article.pc div.mono[aria-hidden] > span{align-self:flex-start;background:#fff;border:3px solid #0E1710;border-radius:18px;padding:8px 14px;box-shadow:3px 3px 0 #0E1710;font-weight:500}
+article.pc div.mono[aria-hidden] > span:nth-child(odd){rotate:-1deg}
+article.pc div.mono[aria-hidden] > span:nth-child(even){rotate:1deg}
+article.pc div.mono > span > span{color:#E0245E!important;font-weight:600}
+article.pc .cursor{background:#0E1710!important}
+/* github button */
+article.pc a.mono{display:inline-block;background:#fff;border:3px solid #0E1710!important;border-radius:999px;padding:10px 18px!important;box-shadow:4px 4px 0 #0E1710;transition:translate .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+article.pc a.mono:hover{translate:-2px -3px;box-shadow:7px 8px 0 #0E1710}
+/* credits as sticker cards */
+article.pc div[style*="flex: 1 1 100%"] > span{text-decoration:underline wavy #fff 2px;text-underline-offset:6px;font-weight:600!important}
+article.pc li{border:3px solid #0E1710!important;border-radius:20px;padding:14px 16px!important;background:#fff;box-shadow:4px 4px 0 #0E1710;transition:rotate .3s cubic-bezier(.3,1.6,.5,1),translate .3s cubic-bezier(.3,1.6,.5,1)}
+article.pc li:nth-child(3n+2){background:#FFF3B0}
+article.pc li:nth-child(3n+3){background:#E3F4FF}
+article.pc li:nth-child(odd){rotate:-1deg}article.pc li:nth-child(even){rotate:.9deg}
+article.pc li:hover{rotate:0deg;translate:0 -4px}
+article.pc li span.mono{align-self:flex-start;background:#0E1710;color:#fff!important;padding:3px 10px;border-radius:999px;font-weight:600!important}
+article.pc li span.serif{font-size:28px!important;-webkit-text-stroke:0;text-shadow:none}
+/* doodles recoloured for the flat backgrounds */
+.dw{width:132px;top:20px;right:26px}
+.dd g[stroke="#EDF0EC"]{stroke:#0E1710}
+.dd g[stroke="#CDBF8E"]{stroke:#0E1710}
+.dd [fill="#CDBF8E"]{fill:#FF5E7E}
+.dd [fill^="rgba(237"],.dd [fill^="rgba(205"]{fill:#fff}
+.dd .cu{fill:#fff;stroke:#0E1710}
+.dd .kd{fill:#FF5E7E}
+.dd .tb2{fill:#FFD23F}
+.dd .coin circle{fill:#fff}
+@media (max-width:700px){.dw{width:68px;top:14px;right:16px}article.pc{box-shadow:6px 6px 0 #0E1710!important}}
+</style>
