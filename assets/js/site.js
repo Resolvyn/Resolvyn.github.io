@@ -218,13 +218,43 @@
   /* ---------- "resolve": dot-matrix letters resolving into clean type ---------- */
   doc.querySelectorAll('[data-resolve]').forEach(function (el) {
     if (RM) return;
-    function run() {
-      el.classList.add('px');
-      scramble(el, { duration: 1100, keep: true });
-      setTimeout(function () { el.classList.remove('px'); }, 1250);
+    var hovering = false, introT = null;
+    // Lock the word's box to its clean width so switching fonts never moves
+    // the edge under the cursor (which would flicker hover on and off).
+    function lockWidth() {
+      // Measure a hidden copy in both fonts, then size the pixel letters so
+      // they take exactly the same width as the clean word.
+      var probe = doc.createElement('span');
+      probe.className = 'resolve';
+      probe.textContent = el.getAttribute('data-text') || el.textContent;
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;left:-9999px';
+      el.parentNode.appendChild(probe);
+      var w = probe.getBoundingClientRect().width;
+      probe.classList.add('px'); probe.style.setProperty('--pxs', 1);
+      var pw = probe.getBoundingClientRect().width;
+      probe.remove();
+      el.style.setProperty('--pxs', pw > 0 ? Math.min(1, w / pw).toFixed(4) : 1);
+      el.style.width = Math.ceil(w) + 'px';
     }
-    setTimeout(run, root.classList.contains('veil-on') ? 900 : 500);
-    if (FINE) el.addEventListener('mouseenter', function () { if (!el.classList.contains('px')) run(); });
+    el.style.whiteSpace = 'nowrap';
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(lockWidth); else lockWidth();
+    window.addEventListener('resize', function () { clearTimeout(el._rw); el._rw = setTimeout(lockWidth, 150); });
+    function pixelate(d) { el.classList.add('px'); scramble(el, { duration: d, keep: true }); }
+    function clean() { el.classList.remove('px'); scramble(el, { duration: 380, keep: true }); }
+    // Intro: once on load, pixels resolve into clean letters.
+    introT = setTimeout(function () {
+      pixelate(1100);
+      introT = setTimeout(function () { introT = null; if (!hovering) clean(); }, 1250);
+    }, root.classList.contains('veil-on') ? 900 : 500);
+    // Hover: stays pixelated while the cursor is on the word, clean when it leaves.
+    if (FINE) {
+      el.addEventListener('pointerenter', function () {
+        hovering = true;
+        if (introT) { clearTimeout(introT); introT = null; }
+        pixelate(520);
+      });
+      el.addEventListener('pointerleave', function () { hovering = false; clean(); });
+    }
   });
 
   /* ---------- Count up + pixel meters ---------- */
@@ -413,15 +443,77 @@
     glyph: function (x, y, t, s, W) { var gx = x < W / 2 ? x : W - 1 - x; var h = Math.sin((Math.floor(gx / 3) * 12.9898 + Math.floor(y / 3) * 78.233 + s + Math.floor(t * 1.5)) * 43758.5453); return (h - Math.floor(h)) > .55 ? 5 : 1; },
     rain: function (x, y, t, s, W, H) { var sp = 6 + (Math.sin(x * 91.7 + s) * .5 + .5) * 10; var hd = ((t * sp + Math.sin(x * 12.3 + s) * 99) % (H + 14)); var d = hd - y; return d >= 0 && d < 10 ? Math.max(1, 6 - Math.floor(d / 2)) : 0; }
   };
+  function put(b, W, H, x, y, v) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H && b[y * W + x] < v) b[y * W + x] = v; }
+  function person(b, W, H, cx, gy, v, step) {
+    put(b, W, H, cx, gy - 5, v); put(b, W, H, cx + 1, gy - 5, v);                       // head
+    for (var yy = gy - 4; yy <= gy - 2; yy++) for (var xx = cx - 1; xx <= cx + 2; xx++) put(b, W, H, xx, yy, v - 1); // body
+    put(b, W, H, cx - (step ? 0 : 1), gy - 1, v - 1); put(b, W, H, cx + 1 + (step ? 1 : 0), gy - 1, v - 1);          // legs
+  }
+  // Team projects: four people building one wall together, brick by brick.
+  MODES.team = { frame: function (b, W, H, t) {
+    var gy = H - 2;
+    for (var x = 0; x < W; x++) put(b, W, H, x, gy, 2);
+    var cols = 6, rows = 6, total = cols * rows, n = Math.floor((t * 6) % (total + 10));
+    for (var i = 0; i < Math.min(n, total); i++) {
+      var r = Math.floor(i / cols), c = i % cols, x0 = 10 + c * 4 + (r % 2 ? 2 : 0) - (r % 2 && c === cols - 1 ? 0 : 0), y0 = gy - 2 - r * 2;
+      var v = i === n - 1 ? 6 : 4;
+      for (var dx = 0; dx < 3; dx++) { put(b, W, H, x0 + dx, y0, v); put(b, W, H, x0 + dx, y0 + 1, v - (v === 6 ? 0 : 1)); }
+    }
+    var st = Math.floor(t * 4) % 2;
+    person(b, W, H, 3 + Math.round(Math.sin(t * 2) * 1.5), gy, 6, st);
+    person(b, W, H, W - 6 + Math.round(Math.sin(t * 2 + 2) * 1.5), gy, 6, 1 - st);
+    // two builders carrying bricks up to the wall
+    var k = (t * .5) % 1, side = Math.floor(t * .5) % 2;
+    var px = side ? (W - 6) - k * 6 : 3 + k * 6;
+    put(b, W, H, px, gy - 7, 6); put(b, W, H, px + 1, gy - 7, 6); put(b, W, H, px + 2, gy - 7, 6);
+  } };
+  // Competitions: three runners racing in lanes towards a checkered finish line.
+  MODES.race = { frame: function (b, W, H, t) {
+    var lanes = [Math.round(H * .25), Math.round(H * .52), Math.round(H * .79)], fx = W - 5;
+    for (var y = 0; y < H; y++) for (var k = 0; k < 2; k++) put(b, W, H, fx + k, y, (Math.floor(y / 2) + k) % 2 ? 6 : 2);
+    var speeds = [9.5, 8.2, 10.6], best = 0, pos = [];
+    for (var i = 0; i < 3; i++) {
+      var ly = lanes[i];
+      for (var x = 0; x < fx; x += 3) put(b, W, H, x, ly + 3, 1);
+      var p = (t * speeds[i] + i * 7) % (fx + 8) - 6; pos.push(p);
+      if (p > pos[best]) best = i;
+    }
+    for (i = 0; i < 3; i++) {
+      var ry = lanes[i], rx = pos[i], v = i === best ? 6 : 4;
+      for (var dx = 0; dx < 3; dx++) for (var dy = -1; dy < 2; dy++) put(b, W, H, rx + dx, ry + dy, v);
+      for (var tr = 1; tr <= 6; tr++) put(b, W, H, rx - tr - 1, ry + (tr % 2 ? 0 : -1), tr < 3 ? 3 : 1);
+    }
+  } };
+  // Research: an atom, electrons orbiting a nucleus.
+  MODES.atom = { frame: function (b, W, H, t) {
+    var cx = W / 2 - .5, cy = H / 2 - .5, rx = W * .34, ry = H * .17;
+    for (var x = 0; x < W; x += 4) for (var y = 0; y < H; y += 4) put(b, W, H, x, y, 1);
+    for (var o = 0; o < 3; o++) {
+      var rot = o * Math.PI / 3 + t * .15, cr = Math.cos(rot), sr = Math.sin(rot);
+      for (var a = 0; a < Math.PI * 2; a += .09) {
+        var ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+        put(b, W, H, cx + ex * cr - ey * sr, cy + ex * sr + ey * cr, 2);
+      }
+      for (var k = 0; k < 4; k++) {
+        var ang = t * (1.6 + o * .35) + o * 2.1 - k * .14;
+        var px = Math.cos(ang) * rx, py = Math.sin(ang) * ry;
+        put(b, W, H, cx + px * cr - py * sr, cy + px * sr + py * cr, k === 0 ? 6 : 5 - k);
+        if (k === 0) put(b, W, H, cx + px * cr - py * sr + 1, cy + px * sr + py * cr, 6);
+      }
+    }
+    for (var nx = -1; nx <= 1; nx++) for (var ny = -1; ny <= 1; ny++) put(b, W, H, cx + nx, cy + ny, (nx === 0 && ny === 0) || Math.sin(t * 6) > 0 ? 6 : 5);
+  } };
   function PixelLoop(cv, opts) {
     var W = opts.w || 32, H = opts.h || 18;
     cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), pal = PALETTES[opts.pal] || PALETTES.forest, fn = MODES[opts.mode] || MODES.contour, s = opts.seed || 1;
     var img = c.createImageData(W, H), rgb = pal.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+    var buf = new Uint8Array(W * H);
     function draw(t) {
-      var d = img.data, k = 0;
-      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-        var lv = fn(x, y, t, s, W, H); var col = rgb[lv > 6 ? 6 : lv < 0 ? 0 : lv];
+      var d = img.data, k = 0, i = 0, lv, col;
+      if (fn.frame) { buf.fill(0); fn.frame(buf, W, H, t, s); }
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++, i++) {
+        lv = fn.frame ? buf[i] : fn(x, y, t, s, W, H); col = rgb[lv > 6 ? 6 : lv < 0 ? 0 : lv];
         d[k++] = col[0]; d[k++] = col[1]; d[k++] = col[2]; d[k++] = 255;
       }
       c.putImageData(img, 0, 0);
